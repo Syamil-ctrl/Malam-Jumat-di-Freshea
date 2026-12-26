@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Malam Jumat di Freshea</title>
-<meta name="description" content="Game horor 3D dari mata pemain di dalam perumahan Freshea Green Garden. Siang hari pemain mencari koin, malam hari mencari berlian sambil dikejar kuntilanak, pocong, dan genderuwo, lalu bersembunyi di dalam rumah. Dimainkan sendiri memakai keyboard, layar sentuh, atau joystick. Tampilannya malam hujan dengan jalan basah dan senter.">
+<meta name="description" content="Game horor 3D dari mata pemain di dalam perumahan Freshea Green Garden. Siang hari pemain mencari koin, malam hari mencari berlian sambil dikejar kuntilanak, pocong, dan genderuwo, lalu bersembunyi di dalam rumah. Bisa dimainkan sendiri atau bareng orang lain secara langsung dengan karakter pilihan sendiri, memakai keyboard, layar sentuh, atau joystick. Tampilannya malam hujan dengan jalan basah dan senter.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Grenze+Gotisch:wght@700;900&family=League+Spartan:wght@700;800&display=swap">
@@ -125,7 +125,6 @@ body.main #hud{opacity:1}
 #lihatStik span{width:80px;height:80px;border-radius:50%;background:rgba(244,236,216,.12);display:grid;place-items:center}#lihatStik i{width:26px;height:26px;border-radius:50%;background:var(--kertas)}
 #aksi button{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;padding:0 13px;border:0;border-radius:4px;background:rgba(244,236,216,.1);font-weight:600;font-size:16px;cursor:pointer;text-align:left}#aksi b{color:var(--lampu);font-weight:600;text-align:right}#aksi .tekan{background:var(--lampu);color:#15110a}#aksi .tekan b{color:#15110a}#aksi .tangkap{outline:3px solid var(--kertas)}.stik #seret{display:none!important}
 @media (max-width:520px){.ada #aksi{grid-template-columns:1fr!important}}@media (max-height:560px){#stikk h2{font-size:36px;margin-bottom:4px}#lihatStik span{width:58px;height:58px}#aksi button{min-height:38px}}
-#aksi button:nth-child(8){display:none}
 </style>
 </head>
 <body>
@@ -161,18 +160,19 @@ body.main #hud{opacity:1}
 
 <section class="layar" id="menu"><h1><span>Malam</span><span>Jumat</span><span class="dua">di Freshea</span></h1>
  <p class="ket">Siang keliling proyek mencari 100 koin. Begitu gelap, cari 50 berlian sebelum kamu ditemukan kuntilanak, pocong, atau genderuwo.</p>
- <div class="brs"><button class="btn" id="bBareng" hidden style="display:none">Main bareng</button><button class="btn kedua" id="bLanjut" hidden></button><button class="btn" id="bMulai">Main sendiri</button><button class="btn kedua" id="bCara">Cara main</button><button class="btn kedua bStik">Joystick</button><button class="btn kedua bPenuh">Layar penuh</button></div></section>
+ <div class="brs"><button class="btn" id="bBareng">Main bareng</button><button class="btn kedua" id="bLanjut" hidden></button><button class="btn kedua" id="bMulai">Main sendiri</button><button class="btn kedua" id="bCara">Cara main</button><button class="btn kedua bStik">Joystick</button><button class="btn kedua bPenuh">Layar penuh</button></div></section>
 
 <section class="layar" id="ruang"><div class="kotak"><h2>Main bareng</h2>
  <div class="isian"><label for="iNama">Nama<input id="iNama" maxlength="16" autocomplete="off" spellcheck="false" placeholder="Namamu"></label><label for="iRuang">Kode ruang<input id="iRuang" maxlength="12" autocomplete="off" autocapitalize="off" spellcheck="false"></label></div>
  <fieldset class="grup"><legend>Karakter</legend><div id="kar"></div></fieldset><fieldset class="grup"><legend>Warna rompi</legend><div id="wrn"></div></fieldset>
- <p id="stRuang" role="status"></p><div class="brs"><button class="btn" id="bMasuk" disabled>Masuk</button><button class="btn kedua" id="bBatal">Batal</button></div></div></section>
+ <p id="stRuang" role="status"></p><div class="brs"><button class="btn" id="bMasuk" disabled>Masuk</button><button class="btn kedua" id="bSalin" type="button">Salin link undangan</button><button class="btn kedua" id="bBatal">Batal</button></div></div></section>
 
 <section class="layar redupkan" id="cara"><div class="kotak"><h2>Cara main</h2>
  <p>Rumah dan musala adalah tempat aman, hantu tidak bisa masuk. Senter membuatmu bisa melihat, tetapi juga membuatmu lebih mudah dilihat.</p>
+ <p>Di <b>Main bareng</b> semua orang rebutan koin dan berlian yang sama. Koin bernilai 1, berlian 3. Sabet pemain lain dengan sapu untuk merampas miliknya. Kalau dimakan hantu, 2 barangmu jatuh dan bisa diambil orang.</p>
  <div class="musuh"><div><h3>Kuntilanak</h3><p>Melayang dan paling cepat. Kalau tawanya terdengar pelan, justru dia sudah dekat. Lawan dengan pistol paku.</p></div><div><h3>Pocong</h3><p>Melompat lurus ke arahmu. Lempar garam ke dekat kakinya.</p></div><div><h3>Genderuwo</h3><p>Besar, langkahnya bergetar, dan bisa menyeruduk. Usir dengan sapu lidi.</p></div></div>
- <ul class="tombol pc"><li>Jalan<b>W A S D</b></li><li>Lihat<b>Mouse</b></li><li>Lari<b>Shift</b></li><li>Lompat<b>Spasi</b></li><li>Serang<b>Klik kiri</b></li><li>Ganti senjata<b>1 2 3 / roda</b></li><li>Senter<b>F</b></li><li>Peta<b>M</b></li><li>Jeda<b>P atau Esc</b></li></ul>
- <ul class="tombol st"><li>Jalan<b>Stik kiri</b></li><li>Lihat<b>Stik kanan</b></li><li>Lari<b>LT atau tekan stik kiri</b></li><li>Lompat<b>A / silang</b></li><li>Serang<b>RT atau X / kotak</b></li><li>Ganti senjata<b>LB, RB, Y / segitiga</b></li><li>Senter<b>B / bulat</b></li><li>Peta<b>Select</b></li><li>Jeda<b>Start</b></li></ul>
+ <ul class="tombol pc"><li>Jalan<b>W A S D</b></li><li>Lihat<b>Mouse</b></li><li>Lari<b>Shift</b></li><li>Lompat<b>Spasi</b></li><li>Serang<b>Klik kiri</b></li><li>Ganti senjata<b>1 2 3 / roda</b></li><li>Senter<b>F</b></li><li>Peta<b>M</b></li><li>Jeda<b>P atau Esc</b></li><li>Ngobrol (main bareng)<b>T</b></li></ul>
+ <ul class="tombol st"><li>Jalan<b>Stik kiri</b></li><li>Lihat<b>Stik kanan</b></li><li>Lari<b>LT atau tekan stik kiri</b></li><li>Lompat<b>A / silang</b></li><li>Serang<b>RT atau X / kotak</b></li><li>Ganti senjata<b>LB, RB, Y / segitiga</b></li><li>Senter<b>B / bulat</b></li><li>Peta<b>Select</b></li><li>Jeda<b>Start</b></li><li>Ngobrol<b>D-pad atas</b></li></ul>
  <ul class="tombol hp"><li>Jalan<b>Geser di sisi kiri</b></li><li>Lari<b>Dorong jauh ke atas</b></li><li>Lihat<b>Geser di sisi kanan</b></li><li>Peta besar<b>Ketuk peta kecil</b></li></ul>
  <p class="kredit">Tubuh karakter: MakeHuman (CC0). Tekstur dan perabot: Poly Haven dan ambientCG (CC0).</p><button class="btn" id="bBalik">Kembali</button></div></section>
 
@@ -1526,7 +1526,104 @@ S.menang=f1(t=>{[523,659,784,1047,1319].forEach((f,i)=>{const p=ruang(.2,{d:0,x:
 S.kalah=f1(t=>{[220,207.6,146.8,110].forEach((f,i)=>{const p=ruang(.3,{d:0,x:0,g:.9}),g=C.createGain();g.connect(p);env(g.gain,t+i*.45,[[0,.001],[.05,1],[1.5,.001]]);osc('triangle',f,g,t+i*.45,1.6)})});
 return S};
 
-</script><script>
+</script><script src="aset/realtime.js"></script>
+<script>
+// Ruang main bareng untuk versi web. Supabase Realtime mempertemukan pemain; setelah itu gerakan dikirim
+// langsung antar perangkat (WebRTC). Kalau sambungan langsung gagal, keadaan pemain dititipkan lewat Supabase, lebih jarang.
+window.FGG_RUANG = (() => {
+  const ALAMAT = 'wss://kzvrdhdhdhzqqdeehlak.supabase.co/realtime/v1', KUNCI = 'sb_publishable_GkeciB5b6QhFgMGEboT_Dw_a4pN3RXH'; // kunci publik, memang untuk dipasang di halaman
+  const MAKS = 10, ANGGARAN = 50; // pemain per ruang; pesan titipan per detik (batas paket gratis Supabase: 100)
+  const ES = { iceServers: [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun.cloudflare.com:3478'] }] };
+  const id = [...crypto.getRandomValues(new Uint8Array(12))].map(v => 'abcdefghijklmnopqrstuvwxyz234567'[v & 31]).join('');
+  const T = new Map(), padaPeer = [], padaSambung = [];
+  let klien = null, kanal = null, kode = '', tunda = 0, siap = false, saya = {}, urut = 0, daftar = null, kotor = false, tDetak = 0, tTitip = 0, tKabar = 0, tBalas = 0, tKirim = 0;
+  const kini = () => performance.now(), diRuang = () => !!saya.r;
+  const orang = t => ({ peer: t.id, sameTab: false, kind: 'viewer', presence: t.st });
+  const kabari = () => { daftar = null; for (const f of padaPeer) f({ peers: peers() }); };
+  const status = b => { siap = !!b; for (const f of padaSambung) f(b); };
+  const peers = () => daftar || (daftar = [{ peer: id, sameTab: true, kind: 'viewer', presence: saya }, ...[...T.values()].filter(t => t.st).map(orang)]);
+
+  /* ---------- lewat Supabase ---------- */
+  const siar = o => { if (kanal && siap) kanal.send({ type: 'broadcast', event: 'm', payload: { d: id, ...o } }); };
+  const siarKeadaan = t => { tKabar = kini(); siar({ t, n: urut, s: saya }); };
+  function terima(m) {
+    if (!m || typeof m !== 'object' || typeof m.d !== 'string' || !/^[a-z2-7]{12}$/.test(m.d) || m.d === id) return;
+    if (m.t === 'tanya') { if (diRuang() && kini() - tBalas > 1500) { tBalas = kini(); setTimeout(() => diRuang() && siarKeadaan('st'), Math.random() * 300); } return; }
+    if (m.t === 'pamit') { buang(m.d); return; }
+    if (m.t === 'sinyal') { if (m.ke === id && diRuang()) sinyal(m); return; }
+    if (m.t !== 'hai' && m.t !== 'st') return;
+    const t = isi(m.d, m.n, m.s); if (!t) return;
+    if (m.t === 'hai' && diRuang()) { if (t.pc && !t.buka) tutup(t); t.coba = 0; t.tunda = 0; if (kini() - tBalas > 400) { tBalas = kini(); setTimeout(() => diRuang() && siarKeadaan('st'), 40 + Math.random() * 260); } }
+    if (diRuang()) sambung(t);
+  }
+  function isi(p, n, s) { // keadaan terbaru seorang pemain
+    if (!s || typeof s !== 'object' || Array.isArray(s) || !s.r || typeof n !== 'number') return null;
+    let t = T.get(p); const baru = !t; if (baru) { if (T.size >= MAKS + 4) return null; t = { id: p, st: null, n: -1, pc: null, dc: null, buka: false, coba: 0, tunda: 0, k: 0 }; T.set(p, t); }
+    t.dengar = kini(); if (n > t.n) { t.n = n; t.st = s; daftar = null; if (baru) kabari(); } return t;
+  }
+
+  /* ---------- langsung antar perangkat ---------- */
+  const tutup = t => { const p = t.pc; t.pc = t.dc = null; t.buka = false; if (p) { p.onconnectionstatechange = null; try { p.close(); } catch (e) { } } };
+  function buang(p) { const t = T.get(p); if (!t) return; tutup(t); T.delete(p); kabari(); }
+  function siapkan(t, k) {
+    tutup(t); t.k = k; const pc = new RTCPeerConnection(ES), dc = pc.createDataChannel('g', { negotiated: true, id: 0, ordered: false, maxRetransmits: 0 }); t.pc = pc; t.dc = dc;
+    const gagal = () => { if (t.pc !== pc) return; tutup(t); t.tunda = kini() + 2500 * (t.coba + 1); };
+    dc.onopen = () => { if (t.pc !== pc) return; t.buka = true; t.coba = 0; kirimLangsung(t); };
+    dc.onclose = gagal; pc.onconnectionstatechange = () => { if (pc.connectionState === 'failed') gagal(); };
+    dc.onmessage = e => { if (typeof e.data !== 'string' || e.data.length > 6000) return; let m; try { m = JSON.parse(e.data); } catch (x) { return; } if (m && m.pamit) buang(t.id); else if (m) isi(t.id, m.n, m.s); };
+    setTimeout(() => { if (t.pc === pc && !t.buka) gagal(); }, 12000); return pc;
+  }
+  const kumpul = pc => new Promise(r => { if (pc.iceGatheringState === 'complete') return r(); const h = setTimeout(r, 1500); pc.addEventListener('icegatheringstatechange', () => { if (pc.iceGatheringState === 'complete') { clearTimeout(h); r(); } }); });
+  async function sambung(t) { // yang id-nya lebih kecil yang memanggil
+    if (id > t.id || t.pc || t.coba > 4 || kini() < t.tunda || !window.RTCPeerConnection) return;
+    t.coba++; const k = 1 + Math.random() * 1e9 | 0;
+    try { const pc = siapkan(t, k); await pc.setLocalDescription(await pc.createOffer()); await kumpul(pc); if (t.pc === pc) siar({ t: 'sinyal', ke: t.id, j: 'offer', k, sdp: pc.localDescription.sdp }); } catch (e) { tutup(t); t.tunda = kini() + 5000; }
+  }
+  async function sinyal(m) {
+    if (typeof m.sdp !== 'string' || m.sdp.length > 20000 || typeof m.k !== 'number' || !window.RTCPeerConnection) return; let t = T.get(m.d);
+    try {
+      if (m.j === 'offer') {
+        if (id < m.d) return; if (!t) { if (T.size >= MAKS + 4) return; t = { id: m.d, st: null, n: -1, coba: 0, tunda: 0, dengar: kini() }; T.set(m.d, t); }
+        const pc = siapkan(t, m.k); await pc.setRemoteDescription({ type: 'offer', sdp: m.sdp }); await pc.setLocalDescription(await pc.createAnswer()); await kumpul(pc); if (t.pc === pc) siar({ t: 'sinyal', ke: t.id, j: 'answer', k: m.k, sdp: pc.localDescription.sdp });
+      } else if (m.j === 'answer' && t && t.pc && t.k === m.k && t.pc.signalingState === 'have-local-offer') await t.pc.setRemoteDescription({ type: 'answer', sdp: m.sdp });
+    } catch (e) { if (t) { tutup(t); t.tunda = kini() + 4000; } }
+  }
+  const kirimLangsung = t => { if (t.buka && t.dc.readyState === 'open' && t.dc.bufferedAmount < 60000) try { t.dc.send(JSON.stringify({ n: urut, s: saya })); } catch (e) { } };
+  const kirimSemua = () => { kotor = false; tKirim = kini(); for (const t of T.values()) kirimLangsung(t); };
+
+  /* ---------- detak ---------- */
+  function detak() {
+    const w = kini();
+    if (!diRuang()) { if (kanal && siap && w - tKabar > 9000) { tKabar = w; siar({ t: 'tanya' }); } for (const t of [...T.values()]) if (w - t.dengar > 32000) buang(t.id); return; }
+    if (w - tKirim > 900) kirimSemua();
+    const N = T.size + 1, jarak = Math.max(260, 1000 * N * N / ANGGARAN), putus = [...T.values()].some(t => !t.buka);
+    if (putus && w - tTitip > jarak) { tTitip = w; siarKeadaan('st'); } else if (w - tKabar > 12000) siarKeadaan('st');
+    for (const t of [...T.values()]) { if (w - t.dengar > (t.buka ? 6000 : Math.max(7000, jarak * 6))) buang(t.id); else if (!t.buka) sambung(t); }
+  }
+
+  /* ---------- dipakai game ---------- */
+  function lepas() { clearTimeout(tunda); if (diRuang()) presence({ r: null }); for (const t of T.values()) tutup(t); T.clear(); kode = ''; const k = kanal; kanal = null; siap = false; if (k) klien.removeChannel(k); clearInterval(tDetak); tDetak = 0; daftar = null; }
+  function ikut(k) {
+    if (k === kode) { if (siap) status(true); return; } lepas(); kode = k; status(false);
+    tunda = setTimeout(() => {
+      klien = klien || new MJRealtime.RealtimeClient(ALAMAT, { params: { apikey: KUNCI } });
+      const c = kanal = klien.channel('mj-' + k, { config: { broadcast: { self: false, ack: false } } });
+      c.on('broadcast', { event: 'm' }, e => { if (c === kanal) terima(e.payload); }).subscribe(s => { if (c !== kanal) return; if (s === 'SUBSCRIBED') { siap = true; diRuang() ? siarKeadaan('hai') : siar({ t: 'tanya' }); tKabar = kini(); setTimeout(() => c === kanal && siap && status(true), 700); } else status(s === 'CLOSED' ? false : null); }); setTimeout(() => { if (c === kanal && !siap) status(null); }, 12000);
+      tDetak = setInterval(detak, 120);
+    }, 350);
+  }
+  function presence(o) {
+    const dulu = diRuang(), m = { ...saya }; for (const k in o) if (o[k] === null) delete m[k]; else m[k] = o[k]; saya = m; urut++; daftar = null;
+    if (!dulu && diRuang()) { siarKeadaan('hai'); for (const t of T.values()) sambung(t); }
+    else if (dulu && !diRuang()) { siar({ t: 'pamit' }); for (const t of T.values()) { if (t.buka) try { t.dc.send('{"pamit":1}'); } catch (e) { } const q = t; setTimeout(() => tutup(q), 150); } T.clear(); }
+    else if (!kotor) { kotor = true; setTimeout(kirimSemua, 25); }
+  }
+  addEventListener('pagehide', () => { if (diRuang()) { siar({ t: 'pamit' }); for (const t of T.values()) if (t.buka) try { t.dc.send('{"pamit":1}'); } catch (e) { } } });
+  return { maks: MAKS, ikut, lepas, presence, peers, onPeers: f => { padaPeer.push(f); }, onConnection: f => { padaSambung.push(f); }, get periksa() { return { id, siap, kode, urut, teman: [...T.values()].map(t => ({ id: t.id, langsung: t.buka, coba: t.coba, umur: Math.round(kini() - t.dengar) })) }; } };
+})();
+
+</script>
+<script>
 // Main bareng: semua lewat "presence" ruang artifact. Tiap pemain menyiarkan keadaannya sendiri; satu pemain jadi tuan rumah untuk waktu dan hantu.
 window.FGGJaring=function(){
 const AB='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_';
@@ -1534,7 +1631,9 @@ const kemas=(L,n)=>{const b=new Uint8Array(Math.ceil(n/6));for(const i of L)if(i
 const ang=(v,a,b,d)=>typeof v==='number'&&isFinite(v)?Math.min(b,Math.max(a,v)):d,teks=(v,n)=>(typeof v==='string'?v:'').replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202f\u2060-\u206f\ufeff]/g,'').trim().slice(0,n);
 let ruang=null,aku='',kode='',t0=0,mati='';const J={kemas,buka,ang,teks,status:'mencari',get aku(){return aku},get kode(){return kode},get t0(){return t0},get mati(){return mati}};
 const gagal=e=>{mati=(e&&e.code)||'putus';J.status='tidakAda';J.padaStatus&&J.padaStatus()};
-J.sambung=async()=>{try{const c=window.claude;if(!c||!c.use){J.status='tidakAda';J.padaStatus&&J.padaStatus();return}const r=await Promise.race([c.use('room'),new Promise(s=>setTimeout(()=>s(undefined),70000))]);if(!r){J.status='tidakAda';J.padaStatus&&J.padaStatus();return}ruang=r;J.status='ada';r.onPeers(()=>{J.padaTeman&&J.padaTeman()},gagal);r.onConnection&&r.onConnection(b=>{J.tersambung=b},()=>{});J.padaStatus&&J.padaStatus()}catch(e){gagal(e)}};
+J.sambung=async()=>{const L=window.FGG_RUANG;if(L){ruang=L;J.maks=L.maks;L.onPeers(()=>{J.padaTeman&&J.padaTeman()});L.onConnection(b=>{J.status=b?'ada':b===null?'tidakAda':'mencari';J.padaStatus&&J.padaStatus()});return}try{const c=window.claude;if(!c||!c.use){J.status='tidakAda';J.padaStatus&&J.padaStatus();return}const r=await Promise.race([c.use('room'),new Promise(s=>setTimeout(()=>s(undefined),70000))]);if(!r){J.status='tidakAda';J.padaStatus&&J.padaStatus();return}ruang=r;J.status='ada';r.onPeers(()=>{J.padaTeman&&J.padaTeman()},gagal);r.onConnection&&r.onConnection(b=>{J.tersambung=b},()=>{});J.padaStatus&&J.padaStatus()}catch(e){gagal(e)}};
+// versi web: satu kode ruang satu saluran
+J.pilih=k=>{ruang&&ruang.ikut&&ruang.ikut(k)};J.lepas=()=>{ruang&&ruang.lepas&&ruang.lepas()};
 J.semua=()=>{if(!ruang)return[];const L=ruang.peers()||[];for(const p of L)if(p.sameTab)aku=p.peer;return L};
 // orang lain di ruang yang sama
 J.teman=k=>J.semua().filter(p=>!p.sameTab&&p.kind!=='agent'&&p.presence&&teks(p.presence.r,16)===(k||kode)&&p.presence.r);
@@ -1926,7 +2025,7 @@ function lukis(dt){const n=cl(HX.n,0,1.2),ml=cl(HX.bt*1.1,0,1),dlm=!!P.h;bL.leng
  const kk=.010*ml*(1+hujan*.5);kbt[0]=HX.hor.r*kk*9+.0010*ml;kbt[1]=HX.hor.g*kk*9+.0014*ml;kbt[2]=HX.hor.b*kk*9+.0019*ml;
  if(WG){const w=WGN[mk]||WGN.sedang;WG.maju(dt,jam,w[0],w[1],w[3]);if(HX.bt<.5&&(WG.pakai.size||AV.size)&&++nByg%w[2]===0)G.kotor()}
  PP.gambar({cam,scene,tangan:M==='main'||M==='telan'?TGN:null,t:jam,malam:ml,basah,dalam:dlm,lampu:bL,senter:{p:SL.position,d:slArah,k:SL.intensity>.1?.055*Math.min(1,SL.intensity/14)*(dlm?.35:1):0},kabut:kbt,top:HX.top,hor:HX.hor,ex:lerp(1.12,1.30,ml)*(dlm&&ml<.5?1.45:1),vg:.30+.16*ml})}
-function keMenu(){M='menu';lepasKunci();Sr.diam(1);const s=ls.ambil(),a=s&&s.st;$('#bLanjut').hidden=!a;$('#bMulai').textContent='';$('#bMulai').textContent=a?'Main sendiri dari awal':'Main sendiri';if(a)$('#bLanjut').textContent=`Lanjutkan ${a.fase==='siang'?'hari':'malam'} ${a.hari} (${a.koin.length} koin, ${a.intan.length} berlian)`;buka('menu');siapMenu()}
+function keMenu(){M='menu';NT.lepas();lepasKunci();Sr.diam(1);const s=ls.ambil(),a=s&&s.st;$('#bLanjut').hidden=!a;$('#bMulai').textContent='';$('#bMulai').textContent=a?'Main sendiri dari awal':'Main sendiri';if(a)$('#bLanjut').textContent=`Lanjutkan ${a.fase==='siang'?'hari':'malam'} ${a.hari} (${a.koin.length} koin, ${a.intan.length} berlian)`;buka('menu');siapMenu()}
 /* ---------- latar menu ---------- */
 let mn=null;function siapMenu(){const s=st;st={...baru(),fase:'malam',t:60,sen:0};mn={t:0,s};KO=[];IN=[];BR.forEach(b=>scene.remove(b.m));BR=[];HT_.forEach(h=>{h.aktif=false;h.md.g.visible=false});const L=['kuntilanak','pocong','genderuwo'].map(j=>HT_.find(h=>h.jenis===j)||tetas(j)),U=innerWidth<innerHeight?[[-.75,-3.4],[1.25,-2.7],[.35,-1.3]]:[[.95,-3.9],[-2.35,-2.9],[-.85,-1.3]];L.forEach((h,i)=>{const p=G.gw(U[i][0],0,U[i][1]);h.x=p.x;h.z=p.z;h.md.larut(0);h.md.g.visible=true;h.md.g.position.set(p.x,.04,p.z);h.mode='keliling';h.kejar=0;h.v=0;h.lompat=0});P.h=null}
 function latarMenu(dt,t){mn.t+=dt;const pt=innerWidth<innerHeight,a=G.gw((pt?.2:2.1)+sin(t*.13)*.35,0,-7.6-(pt?2.2:0)),k=G.gw(pt?0:1.6,0,6);cam.position.set(a.x,1.35+sin(t*.31)*.05,a.z);cam.lookAt(k.x,pt?1.3:1.75,k.z);HH.UT.value=t;for(const h of HT_)if(h.md.g.visible){h.rot=Math.atan2(a.x-h.x,a.z-h.z)+sin(t*.4+h.fase)*.12;h.md.g.rotation.y=h.rot;h.md.anim(h,dt,t)}SL.position.copy(cam.position);SL.position.y-=.2;SL.target.position.set(k.x,1.2,k.z);SL.target.updateMatrixWorld();slArah.copy(SL.target.position).sub(SL.position).normalize();SL.angle=.72;SL.intensity=26+(sin(t*7.7)*sin(t*2.9)>.72&&!tenang?-14:0);kedip=0}
@@ -1991,15 +2090,19 @@ function keluarBareng(){NT.keluar();for(const a of AV.values())buangAvatar(a);AV
 /* layar pilih karakter, dengan pratinjau 3D di gerbang siang hari */
 let PV=null,pvK='';const buangPratinjau=()=>{if(PV){scene.remove(PV.g);PV.buang();PV=null;pvK=''}};
 function pratinjau(){const k=diri.k+'|'+diri.w+'|'+($('#iNama').value||'Kamu');if(k===pvK)return;buangPratinjau();pvK=k;const q=KAR[diri.k];pasangTangan(q[0]);PV=O.buat({kar:q[0],warna:WRN[diri.w],nama:NT.teks($('#iNama').value,16)||'Kamu'});scene.add(PV.g)}
-function bukaRuang(){M='ruang';st={...baru(),fase:'siang',t:58,sen:0};basah=0;$('#iNama').value=diri.n;$('#iRuang').value=diri.r;HT_.forEach(h=>{h.aktif=false;h.md.g.visible=false});SL.intensity=0;pratinjau();pilihRuang();buka('ruang');statusRuang()}
+function bukaRuang(){M='ruang';st={...baru(),fase:'siang',t:58,sen:0};basah=0;$('#iNama').value=diri.n;$('#iRuang').value=diri.r;HT_.forEach(h=>{h.aktif=false;h.md.g.visible=false});SL.intensity=0;pratinjau();pilihRuang();buka('ruang');NT.pilih(kodeRuang());statusRuang()}
 function latarRuang(dt){pratinjau();const g=G.gw(.9,0,-3.2),c=G.gw(1.9,0,-6.8);if(PV){PV.g.position.set(g.x,.035,g.z);PV.g.rotation.y=Math.atan2(c.x-g.x,c.z-g.z)+.15*sin(jam*.5);PV.anim({v:0},dt,jam)}}
 function kameraRuang(dt,t){const pt=innerWidth<innerHeight,a=G.gw(pt?1.0:2.05+sin(t*.2)*.12,0,pt?-7.6:-6.4),k=G.gw(pt?.95:1.75,0,-3);cam.position.set(a.x,1.42,a.z);cam.lookAt(k.x,pt?.75:1.18,k.z);cam.fov=lerp(cam.fov,pt?46:44,.3);P.x=a.x;P.z=a.z;P.h=null;SL.intensity=0}
 function pilihRuang(){document.querySelectorAll('#kar button').forEach((b,i)=>b.setAttribute('aria-pressed',i===diri.k));document.querySelectorAll('#wrn button').forEach((b,i)=>b.setAttribute('aria-pressed',i===diri.w))}
 function isiRuang(){if(opsi.diri)diri={...diri,n:NT.teks(opsi.diri.n,16),k:NT.ang(opsi.diri.k,0,KAR.length-1,0)|0,w:NT.ang(opsi.diri.w,0,7,0)|0,r:NT.teks(opsi.diri.r,12)||'fgg'};else{diri.k=rnd()*KAR.length|0;diri.w=rnd()*7|0}
  KAR.forEach((k,i)=>{const b=document.createElement('button');b.type='button';b.textContent=k[1];b.onclick=()=>{diri.k=i;pilihRuang()};$('#kar').append(b)});WRN.forEach((w,i)=>{const b=document.createElement('button');b.type='button';b.style.setProperty('--w',w);b.setAttribute('aria-label',WNM[i]);b.onclick=()=>{diri.w=i;pilihRuang()};$('#wrn').append(b)});UCP.forEach((u,i)=>{const b=document.createElement('button');b.type='button';b.tabIndex=-1;b.append(Object.assign(document.createElement('u'),{textContent:i+1}),u);b.addEventListener('pointerdown',e=>{e.preventDefault();ucap(i)});$('#ngobrol').append(b)})}
-function statusRuang(){if(M!=='ruang')return;const e=$('#stRuang'),b=$('#bMasuk');if(NT.status==='mencari'){e.textContent='Menyambungkan ke pemain lain...';b.disabled=true;return}if(NT.status==='tidakAda'){e.textContent='Belum bisa tersambung. Main bareng butuh login Claude, dan akunmu harus diundang langsung ke artifact ini oleh pemiliknya (link publik tidak cukup).';b.disabled=true;return}
- b.disabled=false;const L=NT.semua().filter(p=>!p.sameTab&&p.presence&&p.presence.r),k=NT.teks($('#iRuang').value,12).toLowerCase().replace(/[^a-z0-9]/g,'')||'fgg',D=L.filter(p=>p.presence.r===k).map(p=>NT.teks(p.presence.n,16)||'Pemain');e.textContent=D.length?`${D.length} orang sedang main di ruang ini: ${D.slice(0,6).join(', ')}${D.length>6?', dan lainnya':''}.`:L.length?'Ruang ini masih kosong. Ada orang main di ruang lain.':'Belum ada yang main. Kamu jadi yang pertama.'}
-klik('#bBareng',bukaRuang);klik('#bMasuk',()=>{if(NT.status==='ada')masukBareng()});klik('#bBatal',()=>{buangPratinjau();keMenu()});$('#iRuang').addEventListener('input',statusRuang);$('#iNama').addEventListener('keydown',e=>{if(e.key==='Enter')$('#bMasuk').click()});
+const kodeRuang=()=>NT.teks($('#iRuang').value,12).toLowerCase().replace(/[^a-z0-9]/g,'')||'fgg';
+function statusRuang(){if(M!=='ruang')return;const e=$('#stRuang'),b=$('#bMasuk');if(NT.status==='mencari'){e.textContent='Menyambungkan ke pemain lain...';b.disabled=true;return}if(NT.status==='tidakAda'){e.textContent='Belum bisa tersambung ke server. Cek internetmu.';b.disabled=true;return}
+ b.disabled=false;const penuh=n=>NT.maks&&n>=NT.maks,L=NT.semua().filter(p=>!p.sameTab&&p.presence&&p.presence.r),k=kodeRuang(),D=L.filter(p=>p.presence.r===k).map(p=>NT.teks(p.presence.n,16)||'Pemain');b.disabled=!!penuh(D.length);e.textContent=penuh(D.length)?'Ruang ini sudah penuh. Pakai kode ruang lain.':D.length?`${D.length} orang sedang main di ruang ini: ${D.slice(0,6).join(', ')}${D.length>6?', dan lainnya':''}.`:L.length?'Ruang ini masih kosong. Ada orang main di ruang lain.':'Belum ada yang main. Kamu jadi yang pertama.'}
+klik('#bBareng',bukaRuang);klik('#bMasuk',()=>{if(NT.status==='ada')masukBareng()});klik('#bBatal',()=>{buangPratinjau();keMenu()});$('#iRuang').addEventListener('input',()=>{NT.pilih(kodeRuang());statusRuang()});
+// link undangan (versi web): alamat?ruang=kode langsung membuka layar pilih karakter
+if($('#bSalin'))klik('#bSalin',()=>{const u=location.href.split(/[?#]/)[0]+'?ruang='+kodeRuang(),b=$('#bSalin'),ok=()=>{b.textContent='Link tersalin';setTimeout(()=>b.textContent='Salin link undangan',2200)},gagal=()=>{$('#stRuang').textContent='Kirim link ini ke temanmu: '+u};try{navigator.clipboard.writeText(u).then(ok,gagal)}catch(e){gagal()}});
+function bukaLink(){if(!window.FGG_RUANG)return;const k=NT.teks(new URLSearchParams(location.search).get('ruang')||'',12).toLowerCase().replace(/[^a-z0-9]/g,'');if(k){diri.r=k;bukaRuang()}}$('#iNama').addEventListener('keydown',e=>{if(e.key==='Enter')$('#bMasuk').click()});
 klik('.bPenuh',()=>{const d=document;if(d.fullscreenElement)d.exitFullscreen().catch(()=>{});else{const e=d.documentElement,f=e.requestFullscreen||e.webkitRequestFullscreen;try{const q=f&&f.call(e);q&&q.catch&&q.catch(()=>{})}catch(x){}}});
 /* ---------- joystick (gamepad) ---------- */
 const stk={x:0,y:0,lari:false},gB=[];let gp=null,gAda=false,gLari=false,gNav=0,gJt=0;
@@ -2040,7 +2143,7 @@ function putar(now){requestAnimationFrame(putar);cekShader();if(window.UJI)retur
 function mulai(sisa){const s=ls.ambil();if(s&&s.opsi)Object.assign(opsi,s.opsi);
  const jalan=async()=>{const mob=sentuh||Math.min(innerWidth,innerHeight)<560;try{O=window.FGGOrang(T);O.ringan=mob;const tahap=async t=>{const e=$('#muat p');if(e)e.textContent=t;await tg(45)};await Promise.all([G.muatLapis('aset/',mob?256:512),O.muat('aset/')]);await tahap('Membangun 176 rumah');G.init(kv,{mob});await tahap('Menanam pohon dan rumput')}catch(e){console.error(e);$('#muat').innerHTML='<p>Peramban ini belum bisa menampilkan 3D (WebGL), atau koneksinya putus saat memuat. Coba muat ulang di Chrome atau Safari terbaru.</p>';return}
   scene=G.scene;cam=G.cam;U=G.U;HH=window.FGGHantu(T,O);W=window.FGGDunia(T,G);AL=await window.FGGAlam(T,G,'aset/');AL.muatPerabot().catch(e=>console.warn(e));WG=window.FGGWarga(T,G,O);WG.muat().catch(e=>console.warn(e));PP=window.FGGGambar(T,G.R,G.DERAU);G.lukis=lukis;SL=new T.SpotLight('#fff0d2',0,34,.5,.62,1);SL.shadow.camera.near=.35;SL.shadow.camera.far=26;SL.shadow.bias=-.0018;SL.shadow.normalBias=.11;SL.shadow.radius=2;scene.add(SL,SL.target);buatBarang();buatTangan();dasarPeta();terap();mutu(true);cam.rotation.order='YXZ';window.PERMAINAN={SK,layarStik,NT,AV,pasangTangan,get JM(){return JM},get tuanR(){return tuanR},get ronde(){return ronde},masukBareng,keluarBareng,bukaRuang,diri:()=>diri,ngobrol,ucap,P,mutu,opsi,get WG(){return WG},get O(){return O},get PP(){return PP},get st(){return st},set st(v){st=v},get M(){return M},set M(v){M=v},W,HT_,langkah,gambar,mulaiBaru,mulaiSimpanan,serang,pilih,telan,muncul,panggilHantu,TB_,KO:()=>KO,IN:()=>IN,BR:()=>BR,buka,hud,arah,senterK,petaK,SL};
-  let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>mutu(false),120)});if(mob)mAuto='sedang';keMenu();langit();NT.padaStatus=statusRuang;NT.padaTeman=statusRuang;NT.sambung();isiRuang();isiStik();pasangTangan(KAR[diri.k][0]);document.body.classList.add('siap');if(sisa&&sisa.st&&sisa.M!=='menu'){mulaiSimpanan(sisa.st);jeda()}akhir=performance.now();requestAnimationFrame(putar)};
+  let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>mutu(false),120)});if(mob)mAuto='sedang';keMenu();langit();NT.padaStatus=statusRuang;NT.padaTeman=statusRuang;NT.sambung();isiRuang();isiStik();pasangTangan(KAR[diri.k][0]);document.body.classList.add('siap');bukaLink();if(sisa&&sisa.st&&sisa.M!=='menu'){mulaiSimpanan(sisa.st);jeda()}akhir=performance.now();requestAnimationFrame(putar)};
  const f=document.fonts,tg=ms=>new Promise(r=>setTimeout(r,ms));Promise.race([f?Promise.all([f.load('800 60px "League Spartan"'),f.load('600 15px "Barlow Semi Condensed"')]).catch(()=>{}):0,tg(1800)]).then(()=>tg(40)).then(jalan)}
 const hot=window.claude&&window.claude.hot;if(hot&&hot.snapshot)hot.snapshot(()=>({st:JM?null:rekam(),M:JM?'menu':M}));if(hot&&hot.ready)hot.ready(mulai);else mulai(hot&&hot.data||{});
 addEventListener('pagehide',()=>{if(JM)NT.keluar();else if(st&&(M==='main'||M==='jeda'))ls.simpan()});
